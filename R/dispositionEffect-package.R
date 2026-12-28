@@ -35,10 +35,6 @@
 #' * An, Li and Engelberg, Joseph and Henriksson, Matthew and Wang, Baolian and Williams,
 #' Jared, 2019, "The Portfolio-Driven Disposition Effect".
 #'
-#' * Filippin, Mazzucchelli and Zanotti, 2021, "An analysis of the short selling impact on the disposition effect extended in the portfolio framework" (working paper).
-#'
-#' * Mazzucchelli, 2021, "An Analysis of Short Selling and Volatility Impact on the Disposition Effect" (working paper).
-#'
 #' * Odean, Terrance, 1998, "Are investors reluctant to realize their losses?" Journal of Finance 53:5, 1775-98.
 #'
 #' * Sakaguchi, Hiroaki and Stewart, Neil and Walasek, Lukasz, 2019, "The Disposition Effect Varies with Portfolio

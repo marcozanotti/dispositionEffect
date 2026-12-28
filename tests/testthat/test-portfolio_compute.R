@@ -82,3 +82,31 @@ test_that("portfolio_compute works (initial checks)", {
 	expect_warning(portfolio_compute(investor, marketprices, assets_time_series_DE = "AC"))
 	expect_error(portfolio_compute(investor, marketprices, time_series_DE = TRUE, assets_time_series_DE = "AC"))
 })
+
+test_that("portfolio_compute works (assets_time_series_DE with similar names)", {
+	trx <- data.frame(
+		"investor" = "INV",
+		"type" = c("B", "B", "S", "S", "B", "S", "S", "B"),
+		"asset" = c("B", "AB", "B", "AB", "B", "AB", "B", "AB"),
+		"quantity" = c(10, 10, 2, 3, 4, 2, 5, 1),
+		"price" = c(10, 20, 12, 18, 9, 25, 8, 22),
+		"datetime" = as.POSIXct("2021-01-04 10:00:00", tz = "UTC") + 86400 * c(0:4, 7:9)
+	)
+	prices <- expand.grid("asset" = c("B", "AB"), "datetime" = trx$datetime, stringsAsFactors = FALSE)
+	prices$price <- c(10, 21, 11, 20, 12, 19, 13, 18, 9, 23, 11, 25, 8, 24, 12, 22)
+
+	compute_ts <- function(assets, method) {
+		res <- portfolio_compute(trx, prices, method = method, time_series_DE = TRUE, assets_time_series_DE = assets)
+		res[[2]]
+	}
+
+	for (method in c("count", "value", "all")) {
+		both <- compute_ts(c("B", "AB"), method)
+		for (asset in c("B", "AB")) {
+			alone <- compute_ts(asset, method)
+			cols <- grep(paste0("^", asset, "_"), names(alone), value = TRUE)
+			expect_length(cols, ifelse(method == "all", 4, 2))
+			expect_equal(both[cols], alone[cols], info = paste(method, asset))
+		}
+	}
+})

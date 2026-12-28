@@ -474,8 +474,8 @@ update_timeseries_DE <- function(
 				deT <- assets_TsDE_df[assets_TsDE_df$asset == a, ]$DE_count
 				det <- assets_tsDE_df[assets_tsDE_df$asset == a, ]$DE_count
 				if (length(det) == 0) det <- NA_real_ # if there is no such asset into gainslosses
-				cols_idx <- grep(paste0(a, "_"), names(timeseries_DE))
-				timeseries_DE[transaction_id, cols_idx] <- c(deT, det)
+				cols <- paste0(a, c("_DETs_count", "_DEts_count"))
+				timeseries_DE[transaction_id, cols] <- c(deT, det)
 			}
 		}
 
@@ -489,8 +489,8 @@ update_timeseries_DE <- function(
 				deT <- assets_TsDE_df[assets_TsDE_df$asset == a, ]$DE_value
 				det <- assets_tsDE_df[assets_tsDE_df$asset == a, ]$DE_value
 				if (length(det) == 0) det <- NA_real_ # if there is no such asset into gainslosses
-				cols_idx <- grep(paste0(a, "_"), names(timeseries_DE))
-				timeseries_DE[transaction_id, cols_idx] <- c(deT, det)
+				cols <- paste0(a, c("_DETs_value", "_DEts_value"))
+				timeseries_DE[transaction_id, cols] <- c(deT, det)
 			}
 		}
 
@@ -509,8 +509,8 @@ update_timeseries_DE <- function(
 				detv <- assets_tsDE_df[assets_tsDE_df$asset == a, ]$DE_value
 				if (length(detc) == 0) detc <- NA_real_
 				if (length(detv) == 0) detv <- NA_real_
-				cols_idx <- grep(paste0(a, "_"), names(timeseries_DE))
-				timeseries_DE[transaction_id, cols_idx] <- c(deTc, detc, deTv, detv)
+				cols <- paste0(a, c("_DETs_count", "_DEts_count", "_DETs_value", "_DEts_value"))
+				timeseries_DE[transaction_id, cols] <- c(deTc, detc, deTv, detv)
 			}
 		}
 

@@ -13,7 +13,7 @@ evaluate_portfolio(portfolio, market_prices)
 \item{market_prices}{Data frame containing the market prices.}
 }
 \value{
-The portfolio value.
+The portfolio value. Assets without a market price are excluded.
 }
 \description{
 Calculate the portfolio value as the sum of each

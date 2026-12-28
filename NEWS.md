@@ -14,6 +14,14 @@ as an additional last row (#38).
 * `closest_market_price()` is now several times faster, and no longer returns
 wrong prices when the market prices are not sorted by datetime (#44).
 
+* Fixed a bug in `portfolio_compute()`, which mixed up the time series columns
+of assets with similar names, such as `B` and `AB`, when requested together
+through `assets_time_series_DE` (#45).
+
+* Fixed a bug in `evaluate_portfolio()`, which returned a wrong value when a
+held asset had no market price or had duplicated prices. This could assign
+gains and losses to the wrong group with `portfolio_driven_DE = TRUE` (#46).
+
 
 # dispositionEffect 1.0.1
 

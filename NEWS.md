@@ -11,6 +11,9 @@ as an additional last row (#38).
 
 * `difftime_financial()` is now several times faster (#36).
 
+* `closest_market_price()` is now several times faster, and no longer returns
+wrong prices when the market prices are not sorted by datetime (#44).
+
 
 # dispositionEffect 1.0.1
 

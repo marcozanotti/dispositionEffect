@@ -28,23 +28,24 @@ closest_market_price <- function(
 	substitute_datetime = FALSE
 ) {
 
-	# filter historical prices for asset and datetime
+	# find historical prices for asset and datetime
 	if (exact) {
-		res <- market_prices[market_prices$asset %in% asset & market_prices$datetime == datetime, ]
+		idx <- which(market_prices$asset %in% asset & market_prices$datetime == datetime)
 	} else {
-		res <- market_prices[market_prices$asset %in% asset & market_prices$datetime <= datetime, ]
+		idx <- which(market_prices$asset %in% asset & market_prices$datetime <= datetime)
 	}
 
-	# extract the closest date which is before the datetime
-	res <-
-		as.data.frame(
-			dplyr::ungroup(
-				dplyr::slice(
-					dplyr::group_by(res, !!dplyr::sym("asset")),
-					dplyr::n()
-				)
-			)
-		)
+	# sort by datetime, if needed, so that the last price of each asset is the closest
+	dtt <- xtfrm(market_prices$datetime[idx])
+	if (is.unsorted(dtt)) {
+		idx <- idx[order(dtt)]
+	}
+
+	# extract the closest price of each asset, sorted by asset
+	idx <- idx[!duplicated(market_prices$asset[idx], fromLast = TRUE)]
+	idx <- idx[order(market_prices$asset[idx], method = "radix")]
+	res <- as.data.frame(market_prices[idx, ])
+	rownames(res) <- NULL
 
 	# change datetime
 	if (substitute_datetime) {

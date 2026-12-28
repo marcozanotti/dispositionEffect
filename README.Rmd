@@ -58,6 +58,20 @@ devtools::install_github("marcozanotti/dispositionEffect")
 ```
   
   
+## Python version
+
+The package is also available in Python, with the same name, functions and
+results. You can install it from
+[PyPI](https://pypi.org/project/dispositionEffect/) with:
+
+```{bash, eval = FALSE}
+pip install dispositionEffect
+```
+
+See its [website](https://marcozanotti.github.io/disposition-effect-py/) and
+[source code](https://github.com/marcozanotti/disposition-effect-py).
+  
+  
 ## Overview
 
 The package contains few user-friendly purpose specific interfaces:
@@ -91,13 +105,9 @@ to easily compute disposition effect and summary statistics.
 
 ## References
 
-* Mazzucchelli, 2022, *An Analysis of Short Selling and Volatility Impact on the Disposition Effect* (working paper)
+* Ballestra, L. V., Guizzardi, A., Mazzucchelli, L. (2024). [Integrating narrow and wide framing disposition effect: A novel approach incorporating perceived risk and realized asset performance](https://doi.org/10.1016/j.jebo.2024.02.028). *Journal of Economic Behavior & Organization*, 220, 422-432
 
-* Filippin, Mazzucchelli, and Zanotti, 2022, *Portfolio driven disposition effect: the wide framing approach* (working paper)
-
-* Mazzucchelli, and Zanotti, 2022, *Mean reverting expectations to rationalize the disposition effect* (working paper)
-
-* *Computing Disposition Effect on Financial Market Data*, 2021, useR! Conference
+* Mazzucchelli, L., Zanotti, M., et al. (2026). [Do Short Exposure and Systematic Risk Exposure Drive Asymmetries in the Disposition Effect?](https://arxiv.org/abs/2605.00016) arXiv
 
 
 ## Getting help

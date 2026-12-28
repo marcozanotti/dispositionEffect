@@ -6,6 +6,9 @@ datetimes. Results based on durations (`method = "duration"` or `"all"`, and
 `time_threshold`) may change on systems whose time zone differs from that of
 the data.
 
+* `disposition_summary()` now also returns the number of observations (`N`),
+as an additional last row (#38).
+
 
 # dispositionEffect 1.0.1
 

@@ -90,7 +90,8 @@ results.
 on the gains and losses results.
 
 \item \code{disposition_summary}: Wrapper that returns the most important
-summary statistics related to the disposition effect.
+summary statistics related to the disposition effect, including the
+number of non-missing observations (N), that is the number of assets.
 
 \item \code{disposition_summary_ts}: Wrapper that returns the most important
 summary statistics related to the time series disposition effect.

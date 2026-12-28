@@ -457,7 +457,7 @@ and the disposition effect summary statistics.
 ```{r, eval=TRUE}
 de_stat <- purrr::map(p_res_full, disposition_summary) %>% 
   dplyr::bind_rows()
-head(de_stat, 7)
+head(de_stat, 8)
 ```
 
 It is clearer now that some investors display irrational behaviors
@@ -489,7 +489,7 @@ ggplot(de, aes(x = DE_count)) +
 
 ```{r, eval=TRUE, include=FALSE}
 de_stat <- de_stat %>%
-  dplyr::filter(stat != "StDev") %>% 
+  dplyr::filter(!stat %in% c("StDev", "N")) %>% 
   dplyr::mutate(stat = factor(stat, levels = c("Min", "Q1", "Median", "Mean", "Q3", "Max")))
 ```
 

@@ -41,6 +41,17 @@ test_that("disposition_compute_ts works", {
 
 test_that("disposition_summary works", {
 	expect_type(disposition_summary(portfolio_results), "list")
+
+	res_summary <- disposition_summary(portfolio_results)
+	expect_equal(res_summary$stat, c("Min", "Q1", "Median", "Q3", "Mean", "Max", "StDev", "N"))
+	expect_equal(res_summary$DE_count[8], nrow(portfolio_results))
+
+	# missing values are not counted
+	portfolio_na <- portfolio_results
+	portfolio_na$RG_count[1] <- NA
+	res_na <- disposition_summary(portfolio_na)
+	expect_equal(res_na$DE_count[8], nrow(portfolio_results) - 1)
+	expect_equal(res_na$DE_value[8], nrow(portfolio_results))
 })
 
 test_that("disposition_summary_ts works", {

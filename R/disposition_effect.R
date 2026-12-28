@@ -206,7 +206,8 @@ disposition_compute_ts <- function(gainslosses, aggregate_fun = NULL, ...) {
 
 
 #' @describeIn disposition_effect Wrapper that returns the most important
-#'   summary statistics related to the disposition effect.
+#'   summary statistics related to the disposition effect, including the
+#'   number of non-missing observations (N), that is the number of assets.
 #' @export
 disposition_summary <- function(gainslosses, dispdiff_value = FALSE) {
 
@@ -217,9 +218,10 @@ disposition_summary <- function(gainslosses, dispdiff_value = FALSE) {
 		disposition_compute(gainslosses, dispdiff_value, stats::quantile, probs = .75, na.rm = TRUE, names = FALSE),
 		disposition_compute(gainslosses, dispdiff_value, mean, na.rm = TRUE),
 		disposition_compute(gainslosses, dispdiff_value, max, na.rm = TRUE),
-		disposition_compute(gainslosses, dispdiff_value, stats::sd, na.rm = TRUE)
+		disposition_compute(gainslosses, dispdiff_value, stats::sd, na.rm = TRUE),
+		disposition_compute(gainslosses, dispdiff_value, function(x) sum(!is.na(x)))
 	) %>%
-		dplyr::mutate(stat = c("Min", "Q1", "Median", "Q3", "Mean", "Max", "StDev"), .after = "investor")
+		dplyr::mutate(stat = c("Min", "Q1", "Median", "Q3", "Mean", "Max", "StDev", "N"), .after = "investor")
 
 	return(res)
 

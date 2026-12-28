@@ -90,9 +90,8 @@ The package contains few user-friendly purpose specific interfaces:
 -   Mazzucchelli, and Zanotti, 2022, *Mean reverting expectations to
     rationalize the disposition effect* (working paper)
 
--   [Computing Disposition Effect on Financial Market
-    Data](https://marcozanotti.github.io/dispostionEffect-useR2021/),
-    2021, useR! Conference
+-   *Computing Disposition Effect on Financial Market Data*, 2021,
+    useR! Conference
 
 ## Getting help
 

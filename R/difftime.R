@@ -5,6 +5,7 @@
 #' @description Financial implementation of
 #'   \code{base::\link[base:difftime]{difftime}}, that takes into account
 #'   trading day horizons (including pre and after market hours.)
+#'   Market hours are expressed in the time zone of \code{to}.
 #'
 #' @param from POSIXct for the initial date.
 #' @param to POSIXct for the final date.
@@ -44,6 +45,12 @@ NULL
 #' @export
 difftime_financial <- function(from, to, pre_market = 08,	after_market = 22, units = "hours") {
 
+	# dates and market hours are evaluated in the time zone of 'to',
+	# so that the result does not depend on the system time zone
+	tz <- lubridate::tz(to)
+	attr(from, "tzone") <- tz
+	attr(to, "tzone") <- tz
+
 	check_from <- lubridate::wday(from, week_start = 1) %in% 6:7
 	check_to <- lubridate::wday(to, week_start = 1) %in% 6:7
 	if (check_from) {
@@ -53,10 +60,10 @@ difftime_financial <- function(from, to, pre_market = 08,	after_market = 22, uni
 		warning("to argument is not a valid trading day.")
 	}
 
-	from_date <- as.Date(from)
-	to_date <- as.Date(to)
-	upp_from <- paste0(from_date, " ", after_market, ":00:00") # upper bound first day
-	low_to <- paste0(to_date, " ", pre_market, ":00:00") # lower bound last day
+	from_date <- as.Date(from, tz = tz)
+	to_date <- as.Date(to, tz = tz)
+	upp_from <- as.POSIXct(paste0(from_date, " ", after_market, ":00:00"), tz = tz) # upper bound first day
+	low_to <- as.POSIXct(paste0(to_date, " ", pre_market, ":00:00"), tz = tz) # lower bound last day
 
 	if (from > upp_from) {
 		from <- upp_from

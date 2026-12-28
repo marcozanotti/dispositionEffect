@@ -53,6 +53,7 @@ smaller than the chosen threshold.}
 Financial implementation of
 \code{base::\link[base:difftime]{difftime}}, that takes into account
 trading day horizons (including pre and after market hours.)
+Market hours are expressed in the time zone of \code{to}.
 }
 \section{Functions}{
 \itemize{

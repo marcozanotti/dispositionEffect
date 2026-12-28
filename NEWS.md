@@ -1,3 +1,12 @@
+# dispositionEffect 1.0.2
+
+* Fixed a bug in `difftime_financial()`, whose results depended on the system
+time zone. Market hours are now evaluated in the time zone of the transaction
+datetimes. Results based on durations (`method = "duration"` or `"all"`, and
+`time_threshold`) may change on systems whose time zone differs from that of
+the data.
+
+
 # dispositionEffect 1.0.1
 
 * Minor bug fix.

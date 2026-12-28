@@ -45,55 +45,63 @@ NULL
 #' @export
 difftime_financial <- function(from, to, pre_market = 08,	after_market = 22, units = "hours") {
 
+	units <- match.arg(units, c("secs", "mins", "hours", "days", "weeks"))
+	unit_secs <- c(secs = 1, mins = 60, hours = 3600, days = 86400, weeks = 604800)[[units]]
+
 	# dates and market hours are evaluated in the time zone of 'to',
 	# so that the result does not depend on the system time zone
 	tz <- lubridate::tz(to)
-	attr(from, "tzone") <- tz
-	attr(to, "tzone") <- tz
+	from <- as.POSIXlt(from, tz = tz)
+	to <- as.POSIXlt(to, tz = tz)
 
-	check_from <- lubridate::wday(from, week_start = 1) %in% 6:7
-	check_to <- lubridate::wday(to, week_start = 1) %in% 6:7
-	if (check_from) {
+	if (from$wday %in% c(0, 6)) {
 		warning("from argument is not a valid trading day.")
 	}
-	if (check_to) {
+	if (to$wday %in% c(0, 6)) {
 		warning("to argument is not a valid trading day.")
 	}
 
-	from_date <- as.Date(from, tz = tz)
-	to_date <- as.Date(to, tz = tz)
-	upp_from <- as.POSIXct(paste0(from_date, " ", after_market, ":00:00"), tz = tz) # upper bound first day
-	low_to <- as.POSIXct(paste0(to_date, " ", pre_market, ":00:00"), tz = tz) # lower bound last day
-
-	if (from > upp_from) {
-		from <- upp_from
-	}
-	if (to < low_to) {
-		to <- low_to
+	from_day <- as.numeric(as.Date(from)) # days since 1970-01-01
+	to_day <- as.numeric(as.Date(to))
+	if (to_day < from_day) {
+		stop("to argument must not be on an earlier date than from argument.")
 	}
 
-	if (from_date == to_date) {
-		# if same date, then simple difftime by days
-		res <- as.numeric(difftime(to, from, units = units))
+	# seconds since midnight, limited to market hours
+	open <- pre_market * 3600
+	close <- after_market * 3600
+	from_secs <- min(from$hour * 3600 + from$min * 60 + from$sec, close) # upper bound first day
+	to_secs <- max(to$hour * 3600 + to$min * 60 + to$sec, open) # lower bound last day
+
+	if (from_day == to_day) {
+		# if same date, then simple difference
+		res <- to_secs - from_secs
 	} else {
-		# if different dates, then new difftime
-		s <- lubridate::wday(seq(from_date, to_date, by = "days"), week_start = 1)
-		len <- sum(s %in% 1:5) - 2 # num working days -2 (first and last)
-		h <- after_market - pre_market # financial working hours in a day (from 8.00 to 19.00)
+		# if different dates, then consider the working days between the two dates
+		len <- count_weekdays(from_day, to_day) - 2 # num working days -2 (first and last)
 		if (len < 0) { # dates are weekend days
 			res <- 0
 		} else {
-			res <- as.numeric(
-				len * h + # total financial working "hours" (units) between the two dates
-					difftime(upp_from, from, units = "hours") +
-					difftime(to, low_to, units = "hours"),
-				units = units
-			)
+			res <- len * (close - open) + (close - from_secs) + (to_secs - open)
 		}
-
 	}
 
-	return(res)
+	return(res / unit_secs)
+
+}
+
+
+# Number of weekdays (Mon-Fri) between two dates, both included.
+# Dates are expressed as number of days since 1970-01-01, that was a Thursday.
+count_weekdays <- function(from_day, to_day) {
+
+	# weekdays from Monday 1969-12-29 up to the day before 'day'
+	weekdays_before <- function(day) {
+		n <- day + 3
+		5 * (n %/% 7) + min(n %% 7, 5)
+	}
+
+	return(weekdays_before(to_day + 1) - weekdays_before(from_day))
 
 }
 

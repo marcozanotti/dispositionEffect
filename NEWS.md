@@ -9,6 +9,8 @@ the data.
 * `disposition_summary()` now also returns the number of observations (`N`),
 as an additional last row (#38).
 
+* `difftime_financial()` is now several times faster (#36).
+
 
 # dispositionEffect 1.0.1
 

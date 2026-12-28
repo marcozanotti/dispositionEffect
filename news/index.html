@@ -71,6 +71,7 @@
 <ul><li><p>Fixed a bug in <code><a href="../reference/difference_in_time.html">difftime_financial()</a></code>, whose results depended on the system time zone. Market hours are now evaluated in the time zone of the transaction datetimes. Results based on durations (<code>method = "duration"</code> or <code>"all"</code>, and <code>time_threshold</code>) may change on systems whose time zone differs from that of the data.</p></li>
 <li><p><code><a href="../reference/disposition_effect.html">disposition_summary()</a></code> now also returns the number of observations (<code>N</code>), as an additional last row (<a href="https://github.com/marcozanotti/dispositionEffect/issues/38" class="external-link">#38</a>).</p></li>
 <li><p><code><a href="../reference/difference_in_time.html">difftime_financial()</a></code> is now several times faster (<a href="https://github.com/marcozanotti/dispositionEffect/issues/36" class="external-link">#36</a>).</p></li>
+<li><p><code><a href="../reference/closest_market_price.html">closest_market_price()</a></code> is now several times faster, and no longer returns wrong prices when the market prices are not sorted by datetime (<a href="https://github.com/marcozanotti/dispositionEffect/issues/44" class="external-link">#44</a>).</p></li>
 </ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.0.1" id="dispositioneffect-101">dispositionEffect 1.0.1<small>2022-05-30</small><a class="anchor" aria-label="anchor" href="#dispositioneffect-101"></a></h2>
